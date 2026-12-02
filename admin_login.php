@@ -14,15 +14,26 @@ if (!empty($_SESSION['admin_id'])) {
     exit();
 }
 
+// Jeton anti-CSRF
+if (empty($_SESSION['csrf'])) {
+    $_SESSION['csrf'] = bin2hex(random_bytes(32));
+}
+
 $erreur = "";
+$email = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $email = trim($_POST["email"] ?? "");
     $mot_de_passe = $_POST["mot_de_passe"] ?? "";
+    $csrf = $_POST["csrf"] ?? "";
 
-    if ($email === "" || $mot_de_passe === "") {
+    if (!is_string($csrf) || !hash_equals($_SESSION['csrf'], $csrf)) {
+        $erreur = "Session expirée. Rechargez la page puis réessayez.";
+    } elseif ($email === "" || $mot_de_passe === "") {
         $erreur = "Veuillez remplir tous les champs.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreur = "L'adresse email n'est pas valide.";
     } else {
         $sql = "SELECT id, nom, email, mot_de_passe
                 FROM administrateurs
@@ -33,11 +44,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $stmt->execute(['email' => $email]);
         $admin = $stmt->fetch();
 
-        if ($admin) {
+        if ($admin && password_verify($mot_de_passe, (string) $admin['mot_de_passe'])) {
             session_regenerate_id(true);
 
-            $_SESSION['admin_id'] = $admin['id'];
-            $_SESSION['admin_nom'] = $admin['nom'];
+            $_SESSION['admin_id']    = (int) $admin['id'];
+            $_SESSION['admin_nom']   = $admin['nom'];
             $_SESSION['admin_email'] = $admin['email'];
 
             header("Location: admin_dashboard.php");
@@ -119,8 +130,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php endif; ?>
 
     <form method="POST" action="">
+        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
+
         <label for="email">Adresse email</label>
-        <input type="email" id="email" name="email" placeholder="Entrez votre email" required>
+        <input type="email" id="email" name="email" placeholder="Entrez votre email"
+               value="<?= htmlspecialchars($email) ?>" required autofocus>
 
         <label for="mot_de_passe">Mot de passe</label>
         <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="Entrez votre mot de passe" required>

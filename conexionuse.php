@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
   <div class="card">
-    <h1>🔐 Connexion administrateur</h1>
+    <h1>🔐 Connexion — Gestion Université</h1>
 
     <?php if ($error): ?>
       <div class="err"><?= h($error) ?></div>

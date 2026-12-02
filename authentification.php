@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/Utilisateur.php';
+require_once __DIR__ . '/lib/Utilisateur.php';
 
 // Démarrage de session sécurisé
 if (session_status() === PHP_SESSION_NONE) {
@@ -80,7 +80,7 @@ final class Authentification
     }
 
     /** Redirige si non connecté */
-    public function requireLogin(string $redirect = 'Connexionuse.php'): void
+    public function requireLogin(string $redirect = 'conexionuse.php'): void
     {
         if (!$this->isLogged()) {
             header('Location: ' . $redirect);

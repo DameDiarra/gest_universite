@@ -126,7 +126,7 @@ unset($_SESSION['flash']);
         <tr><th>Étudiant</th><th>Cours</th><th>Date</th><th>Note</th></tr>
         <?php foreach ($dernieres as $d): ?>
           <tr>
-            <td><?= h($d['nom_etudiants'].' '.$d['prenom_etudiants']) ?></td>
+            <td><?= h($d['prenom_etudiants'].' '.$d['nom_etudiants']) ?></td>
             <td><?= h($d['nom_cours']) ?></td>
             <td><?= h($d['date_inscription']) ?></td>
             <td><?= $d['note'] === null ? '—' : h(number_format((float)$d['note'], 2, ',', '')) ?></td>
@@ -144,7 +144,7 @@ unset($_SESSION['flash']);
         <tr><th>Étudiant</th><th>Moyenne /20</th></tr>
         <?php foreach ($moyennes as $m): ?>
           <tr>
-            <td><?= h($m['nom_etudiants'].' '.$m['prenom_etudiants']) ?></td>
+            <td><?= h($m['prenom_etudiants'].' '.$m['nom_etudiants']) ?></td>
             <td><?= h(number_format((float)$m['moyenne'], 2, ',', '')) ?></td>
           </tr>
         <?php endforeach; ?>

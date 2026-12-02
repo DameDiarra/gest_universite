@@ -1,17 +1,11 @@
 <?php
-require_once "config.php";
+// deconnexion_utilisateur.php — Déconnexion de l'espace utilisateur
+declare(strict_types=1);
 
-// Fermer uniquement la session utilisateur
-unset(
-    $_SESSION['utilisateur_id'],
-    $_SESSION['utilisateur_nom'],
-    $_SESSION['utilisateur_prenom'],
-    $_SESSION['utilisateur_role'],
-    $_SESSION['utilisateur_enseignant_id'],
-    $_SESSION['utilisateur_actif']
-);
+require_once __DIR__ . '/authentification.php';
 
-session_regenerate_id(true);
+$auth = new Authentification();
+$auth->logout();
 
-header("Location: connexion.php");
+header('Location: conexionuse.php');
 exit();

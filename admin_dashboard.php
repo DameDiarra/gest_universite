@@ -9,6 +9,17 @@ if (!isset($_SESSION['admin_id'])) {
 }
 
 $nom_admin = $_SESSION['admin_nom'] ?? "Administrateur";
+
+// Statistiques du tableau de bord
+$pdo = getPDO();
+$stats = [
+    'etudiants'    => (int) $pdo->query('SELECT COUNT(*) FROM etudiants')->fetchColumn(),
+    'enseignants'  => (int) $pdo->query('SELECT COUNT(*) FROM enseignants')->fetchColumn(),
+    'cours'        => (int) $pdo->query('SELECT COUNT(*) FROM cours')->fetchColumn(),
+    'departements' => (int) $pdo->query('SELECT COUNT(*) FROM departements')->fetchColumn(),
+    'inscriptions' => (int) $pdo->query('SELECT COUNT(*) FROM inscriptions')->fetchColumn(),
+    'utilisateurs' => (int) $pdo->query('SELECT COUNT(*) FROM utilisateurs')->fetchColumn(),
+];
 ?>
 
 <!DOCTYPE html>
@@ -52,6 +63,33 @@ $nom_admin = $_SESSION['admin_nom'] ?? "Administrateur";
         .welcome {
             margin-bottom: 25px;
             color: #17365d;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .stat .num {
+            display: block;
+            font-size: 28px;
+            font-weight: bold;
+            color: #1769aa;
+        }
+
+        .stat .lbl {
+            font-size: 13px;
+            color: #666;
         }
 
         .menu {
@@ -126,6 +164,15 @@ $nom_admin = $_SESSION['admin_nom'] ?? "Administrateur";
         <p>Espace d'administration de l'université.</p>
     </div>
 
+    <div class="stats">
+        <div class="stat"><span class="num"><?= $stats['etudiants'] ?></span><span class="lbl">Étudiants</span></div>
+        <div class="stat"><span class="num"><?= $stats['enseignants'] ?></span><span class="lbl">Enseignants</span></div>
+        <div class="stat"><span class="num"><?= $stats['cours'] ?></span><span class="lbl">Cours</span></div>
+        <div class="stat"><span class="num"><?= $stats['departements'] ?></span><span class="lbl">Départements</span></div>
+        <div class="stat"><span class="num"><?= $stats['inscriptions'] ?></span><span class="lbl">Inscriptions</span></div>
+        <div class="stat"><span class="num"><?= $stats['utilisateurs'] ?></span><span class="lbl">Utilisateurs</span></div>
+    </div>
+
     <div class="menu">
 
         <div class="card">
@@ -158,23 +205,27 @@ $nom_admin = $_SESSION['admin_nom'] ?? "Administrateur";
             <a href="inscriptions.php">Accéder</a>
         </div>
 
+        <div class="card">
+            <h3>Utilisateurs</h3>
+            <p>Créer et gérer les comptes des utilisateurs.</p>
+            <a href="utilisateur.php">Accéder</a>
+        </div>
+
+        <div class="card">
+            <h3>Journal d'Activité</h3>
+            <p>Consulter l'historique des actions.</p>
+            <a href="logs.php">Accéder</a>
+        </div>
+
+        <div class="card">
+            <h3>Espace utilisateur</h3>
+            <p>Voir le tableau de bord utilisateur.</p>
+            <a href="espace_utilisateur.php">Accéder</a>
+        </div>
 
     </div>
 </div>
 
-<div class="card">
-    <h3>utilisateurs</h3>
-    <p>Créer et gérer les comptes des utilisateurs.</p>
-    <a href="utilisateur.php">Accéder</a>
-
-<div class="card">
-    <h3>Journal d'Activité</h3>
-    <p>Consulter l'historique des actions.</p>
-    <a href="logs.php">Accéder</a>
-</div>
-</div>
-
-</div>
 <footer>
     Gestion Universitaire - Espace Administrateur
 </footer>
